@@ -43,9 +43,7 @@ class PhotoRepository(
         longitude = doc.getDouble("longitude"),
         subscriptionRequired = doc.getBoolean("subscriptionRequired") ?: false,
         subscriptionStatus = doc.getString("subscriptionStatus") ?: "",
-        subscriptionExpiresAt = doc.getLong("subscriptionExpiresAt") ?: 0L,
-        youtubeVideoId = doc.getString("youtubeVideoId")?.trim().orEmpty(),
-        youtubeVideoTitle = doc.getString("youtubeVideoTitle")?.trim().orEmpty()
+        subscriptionExpiresAt = doc.getLong("subscriptionExpiresAt") ?: 0L
     )
 
     private fun EventCategory.isVisibleToCustomers(): Boolean =
@@ -90,12 +88,12 @@ class PhotoRepository(
         }
     }
 
-    suspend fun getCategory(eventId: String): EventCategory? {
-        val document = db.collection("events").document(eventId).get().await()
-        return if (document.exists()) mapCategory(document) else null
-    }
-
-    suspend fun getCategoryName(eventId: String): String = getCategory(eventId)?.name.orEmpty()
+    suspend fun getCategoryName(eventId: String): String = db.collection("events")
+        .document(eventId)
+        .get()
+        .await()
+        .getString("name")
+        .orEmpty()
 
     suspend fun getVendor(eventId: String): EventCategory? {
         val idLock = synchronized(vendorLocksGuard) {
@@ -405,7 +403,6 @@ class PhotoRepository(
         return snapshot.documents.firstOrNull()?.let { docToPhoto(it) }
     }
 }
-
 
 
 

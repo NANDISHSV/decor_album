@@ -18,9 +18,7 @@ data class EventCategory(
     val longitude: Double? = null,
     val subscriptionRequired: Boolean = false,
     val subscriptionStatus: String = "",
-    val subscriptionExpiresAt: Long = 0L,
-    val youtubeVideoId: String = "",
-    val youtubeVideoTitle: String = ""
+    val subscriptionExpiresAt: Long = 0L
 )
 
 data class Photo(
@@ -44,7 +42,6 @@ data class PhotoPageBefore(
     val hasMoreBefore: Boolean,
     val lastDocument: DocumentSnapshot? = null
 )
-
 
 
 
