@@ -13,15 +13,19 @@ android {
         applicationId = "com.nandi.srctenthouse"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 15
+        versionName = "3.1.10"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -54,6 +58,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended:1.7.5")
     implementation(libs.androidx.media3.exoplayer)
     implementation("com.google.android.gms:play-services-ads:23.6.0")
+    implementation("com.google.android.play:review-ktx:2.0.2")
     implementation(libs.transport.api)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
@@ -64,7 +69,9 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
         implementation(platform("com.google.firebase:firebase-bom:33.5.1"))
+        implementation("com.google.firebase:firebase-analytics")
         implementation("com.google.firebase:firebase-firestore-ktx")
+    implementation("com.google.firebase:firebase-auth-ktx")
         implementation("androidx.compose.ui:ui:1.7.5")
         implementation("androidx.compose.material3:material3:1.3.1")
         implementation("androidx.activity:activity-compose:1.9.3")
@@ -72,6 +79,8 @@ dependencies {
         implementation("io.coil-kt:coil-compose:2.7.0")
         implementation("androidx.navigation:navigation-compose:2.8.4")
     implementation("com.google.firebase:firebase-messaging-ktx")
+    implementation("com.google.android.gms:play-services-location:21.3.0")
     implementation("androidx.fragment:fragment-ktx:1.8.5")
+    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
 
 }

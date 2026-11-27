@@ -10,15 +10,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nandi.srctenthouse.BuildConfig
+import com.nandi.srctenthouse.ui.theme.InkBackground
+import com.nandi.srctenthouse.ui.theme.IvoryText
+import com.nandi.srctenthouse.ui.theme.MarigoldGold
 
-private val InkBackground = Color(0xFF14141F)
-private val IvoryText = Color(0xFFF5EFE6)
-private val MarigoldGold = Color(0xFFD4A24E)
 
 @Composable
 fun ForceUpdateScreen(message: String) {
@@ -36,7 +36,7 @@ fun ForceUpdateScreen(message: String) {
                 onClick = {
                     val intent = Intent(
                         Intent.ACTION_VIEW,
-                        Uri.parse("https://play.google.com/store/apps/details?id=com.nandi.srctenthouse")
+                        Uri.parse("https://play.google.com/store/apps/details?id=${BuildConfig.APPLICATION_ID}")
                     )
                     context.startActivity(intent)
                 },

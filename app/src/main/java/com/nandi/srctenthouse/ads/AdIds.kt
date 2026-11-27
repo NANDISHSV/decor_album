@@ -1,8 +1,7 @@
 package com.nandi.srctenthouse.ads
 
 object AdIds {
-    // Google's official test ad unit IDs. Replace with your real AdMob unit IDs
-    // once you've created them in the AdMob console.
-    const val BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/6300978111"
-    const val INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712"
+    const val BANNER_AD_UNIT_ID = "ca-app-pub-5560722231761033/1290943003"
+    const val INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-5560722231761033/6484479803"
+    const val NATIVE_AD_UNIT_ID = "ca-app-pub-5560722231761033/8179176173"
 }
