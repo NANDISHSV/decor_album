@@ -1,5 +1,10 @@
 package com.nandi.srctenthouse.ui
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -11,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -21,6 +27,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
@@ -42,9 +50,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
 import coil.compose.AsyncImage
 import coil.imageLoader
 import coil.request.CachePolicy
@@ -75,6 +87,17 @@ private val CategoryPhotosMuted = MutedGoldBeige
 private val CategoryPhotosSurface = CardPlaceholderSurface
 private val CategoryPhotosGold = MarigoldGold
 private const val THUMBNAIL_PAGE_SIZE = 30L
+private val YouTubeVideoIdPattern = Regex("^[A-Za-z0-9_-]{11}$")
+
+private fun openYouTubeVideo(context: Context, videoId: String) {
+    if (!YouTubeVideoIdPattern.matches(videoId)) return
+    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/watch?v=$videoId"))
+    try {
+        context.startActivity(intent)
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(context, "YouTube video could not be opened.", Toast.LENGTH_SHORT).show()
+    }
+}
 
 private sealed interface CategoryGridEntry {
     val key: String
@@ -98,6 +121,8 @@ fun CategoryPhotosScreen(
     val prefetchScope = rememberCoroutineScope()
     val imageLoader = context.imageLoader
     var categoryName by remember(eventId) { mutableStateOf("") }
+    var youtubeVideoId by remember(eventId) { mutableStateOf("") }
+    var youtubeVideoTitle by remember(eventId) { mutableStateOf("") }
     val sessionSeenImageKeys = remember(eventId, vendorId) { seenPhotoStore.getSeenImageKeys() }
     var hasLoadedThisVisit by rememberSaveable(eventId, vendorId) { mutableStateOf(false) }
     var photos by remember(eventId, vendorId) { mutableStateOf<List<Photo>>(emptyList()) }
@@ -212,11 +237,14 @@ fun CategoryPhotosScreen(
     }
 
     LaunchedEffect(eventId) {
-        categoryName = try {
-            repository.getCategoryName(eventId)
+        val category = try {
+            repository.getCategory(eventId)
         } catch (_: Exception) {
-            ""
+            null
         }
+        categoryName = category?.name.orEmpty()
+        youtubeVideoId = category?.youtubeVideoId.orEmpty()
+        youtubeVideoTitle = category?.youtubeVideoTitle.orEmpty()
     }
 
     LaunchedEffect(eventId, vendorId, retryKey) {
@@ -387,6 +415,20 @@ fun CategoryPhotosScreen(
                     modifier = Modifier.weight(1f)
                 )
                 vendorId?.let { VendorContactCardAction(it) }
+            }
+            if (YouTubeVideoIdPattern.matches(youtubeVideoId)) {
+                TextButton(
+                    onClick = { openYouTubeVideo(context, youtubeVideoId) },
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp)
+                ) {
+                    Icon(Icons.Filled.PlayArrow, contentDescription = null)
+                    androidx.compose.foundation.layout.Spacer(Modifier.width(4.dp))
+                    Text(
+                        text = youtubeVideoTitle.ifBlank { stringResource(com.nandi.srctenthouse.R.string.watch_video) },
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
         when {
@@ -602,3 +644,4 @@ fun CategoryPhotosScreen(
         }
     }
 }
+

@@ -138,7 +138,9 @@ private val CategoryListSaver = listSaver<List<EventCategory>, ArrayList<Any?>>(
                 c.longitude,
                 c.subscriptionRequired,
                 c.subscriptionStatus,
-                c.subscriptionExpiresAt
+                c.subscriptionExpiresAt,
+                c.youtubeVideoId,
+                c.youtubeVideoTitle
             )
         }
     },
@@ -160,7 +162,9 @@ private val CategoryListSaver = listSaver<List<EventCategory>, ArrayList<Any?>>(
                 longitude = r[12] as Double?,
                 subscriptionRequired = r[13] as Boolean,
                 subscriptionStatus = r[14] as String,
-                subscriptionExpiresAt = r[15] as Long
+                subscriptionExpiresAt = r[15] as Long,
+                youtubeVideoId = r.getOrNull(16) as? String ?: "",
+                youtubeVideoTitle = r.getOrNull(17) as? String ?: ""
             )
         }
     }
@@ -1074,3 +1078,4 @@ private fun BentoSkeleton() {
         }
     }
 }
+

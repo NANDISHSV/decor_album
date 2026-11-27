@@ -1,6 +1,7 @@
 <resources>
     <string name="region_indian">Indian</string>
     <string name="region_modern">Modern</string>
+    <string name="watch_video">Watch video</string>
     <string name="app_name">Decor Album</string>
     <string name="vendor_request_received">Request received</string>
     <string name="vendor_request_title">Become a vendor</string>
@@ -22,3 +23,4 @@
     <string name="vendor_request_keep_editing">Keep editing</string>
     <string name="vendor_request_discard">Discard</string>
 </resources>
+
