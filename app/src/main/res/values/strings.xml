@@ -1,0 +1,24 @@
+<resources>
+    <string name="region_indian">Indian</string>
+    <string name="region_modern">Modern</string>
+    <string name="app_name">Decor Album</string>
+    <string name="vendor_request_received">Request received</string>
+    <string name="vendor_request_title">Become a vendor</string>
+    <string name="vendor_request_thanks">Thanks for reaching out. Our team will contact you about listing your business.</string>
+    <string name="vendor_request_intro">Share your details and our team will follow up. Your details are sent to the Decor Album team for this request.</string>
+    <string name="vendor_request_business_name">Business name *</string>
+    <string name="vendor_request_contact_name">Your name *</string>
+    <string name="vendor_request_phone">Phone / WhatsApp *</string>
+    <string name="vendor_request_location">Business location</string>
+    <string name="vendor_request_work_message">Tell us about your work (optional)</string>
+    <string name="vendor_request_validation">Enter the business name, your name, and a phone number.</string>
+    <string name="vendor_request_send_failed">Couldn’t send your request. Check your connection and try again.</string>
+    <string name="vendor_request_sending">Sending…</string>
+    <string name="vendor_request_send">Send request</string>
+    <string name="vendor_request_done">Done</string>
+    <string name="vendor_request_cancel">Cancel</string>
+    <string name="vendor_request_discard_title">Discard your request?</string>
+    <string name="vendor_request_discard_message">Your information hasn’t been sent. Discard the details you entered?</string>
+    <string name="vendor_request_keep_editing">Keep editing</string>
+    <string name="vendor_request_discard">Discard</string>
+</resources>
